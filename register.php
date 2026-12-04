@@ -47,6 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <h2>Create an Account</h2>
 
 <p><?php echo htmlspecialchars($message); ?></p>
+<link rel="stylesheet" href="style.css">
 
 <form method="POST">
     <label>Username:</label><br>

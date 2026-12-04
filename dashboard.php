@@ -1,36 +1,32 @@
 <?php
-session_start();
-
-if (!isset($_SESSION["username"])) {
-    header("Location: login.php");
-    exit;
-}
+require_once "auth.php";
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>Video Game Hub</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>Welcome to Video Game Hub!</h1>
+<div class="container">
 
-<h2>Hello, <?php echo htmlspecialchars($_SESSION["username"]); ?>!</h2>
+    <h1>VIDEO GAME HUB</h1>
 
-<p>You have successfully logged into your video game account.</p>
+    <h2>Welcome, <?php echo htmlspecialchars($_SESSION["username"]); ?>!</h2>
 
-<h3>Explore Video Games</h3>
+    <p>Welcome to your gaming destination.</p>
 
-<ul>
-    <li>Action Games</li>
-    <li>Adventure Games</li>
-    <li>Sports Games</li>
-    <li>Racing Games</li>
-    <li>Role-Playing Games</li>
-</ul>
+    <div class="menu">
+        <a href="games.php">View Video Games</a>
 
-<a href="logout.php">Log Out</a>
+        <a href="add_game.php">Add a New Game</a>
+
+        <a href="logout.php">Logout</a>
+    </div>
+
+</div>
 
 </body>
 </html>
